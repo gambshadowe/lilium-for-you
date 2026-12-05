@@ -22,7 +22,7 @@ const CONFIG = {
         mobile: new THREE.Vector3(-1.38, 4.9, 19.0),
         target: new THREE.Vector3(-2.2, 3.05, 0),
         desktopFov: 42,
-        mobileFov: 44
+        mobileFov: 50
     },
 
     particles: {
@@ -2029,6 +2029,11 @@ function createParticleMaterial() {
             );
 
             const float CAT_TRAVEL = 4.80;
+            float mobileOffset = uMobileOffset;
+            // On portrait screens, the original exit corner sits outside the
+            // narrow horizontal view. Keep the full entrance, but use a nearer
+            // safe dance corner only for the return journey on mobile.
+            float returnTravel = mix(CAT_TRAVEL, 0.75, step(0.5, mobileOffset));
             float walkIn = smoothstep(2.25, 7.20, uTime);
             float kneel = smoothstep(7.05, 8.05, uTime);
 
@@ -2077,7 +2082,6 @@ function createParticleMaterial() {
             vec3 walkingTarget = aPose + vec3(CAT_TRAVEL * walkIn, 0.0, 0.0);
 
             // Shoulder and hip pivots travel with the torso from the corner.
-            float mobileOffset = uMobileOffset;
             vec2 shoulder = vec2(
                 -3.074 + mobileOffset - CAT_TRAVEL * (1.0 - walkIn),
                 2.094
@@ -2150,7 +2154,7 @@ function createParticleMaterial() {
             float yaw = incomingYaw + outgoingYaw + cornerYaw;
 
             float approachRootX = -3.35 + mobileOffset - CAT_TRAVEL * (1.0 - walkIn);
-            float rootX = approachRootX - CAT_TRAVEL * returnProgress;
+            float rootX = approachRootX - returnTravel * returnProgress;
             vec3 approachRoot = vec3(approachRootX, 1.65, 0.0);
             vec3 root = vec3(rootX, 1.65, 0.0);
 
@@ -2326,6 +2330,15 @@ function createParticleMaterial() {
                 * sin(shakeBeat * 1.35 + aPhase) * aGaitWeight * isTail;
             catTarget.y += cornerDance * shakeBlend * 0.042
                 * cos(shakeBeat * 1.35 + aPhase) * aGaitWeight * isTail;
+
+            // Slightly tighten the dance silhouette on portrait screens while
+            // keeping the cat planted at its mobile-safe corner.
+            float mobileDanceScale = mix(1.0, 0.90, step(0.5, mobileOffset));
+            catTarget.x = mix(
+                catTarget.x,
+                root.x + (catTarget.x - root.x) * mobileDanceScale,
+                cornerDance
+            );
 
             // Keep the entire face front-facing throughout entry, presentation,
             // exit and dancing. Rotate facial particles back around the actual
@@ -2773,7 +2786,8 @@ function onResize() {
 
     camera.aspect = width / height;
 
-    camera.fov = width < 700
+    const mobileLayout = STATE.mobile || width < 700;
+    camera.fov = mobileLayout
         ? CONFIG.camera.mobileFov
         : CONFIG.camera.desktopFov;
 
@@ -2784,7 +2798,7 @@ function onResize() {
     renderer.setPixelRatio(
         Math.min(
             window.devicePixelRatio || 1,
-            width < 700
+            mobileLayout
                 ? CONFIG.particles.mobilePixelRatio
                 : CONFIG.particles.pixelRatio
         )
