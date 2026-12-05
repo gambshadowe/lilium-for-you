@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#100811"
+    >
+
+    <title>Lilium for you</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- Main experience -->
+    <main id="experience">
+
+        <!-- Three.js canvas -->
+        <canvas id="scene"></canvas>
+
+        <!-- Background atmosphere -->
+        <div id="atmosphere"></div>
+
+        <!-- Main title -->
+        <header id="header">
+            <h1>Lilium for you</h1>
+            <p>A little surprise, made of light.</p>
+        </header>
+
+        <!-- Loading screen -->
+        <section id="loading-screen">
+            <div class="loading-content">
+
+                <div class="loading-symbol">✦</div>
+
+                <h2>Something magical is coming...</h2>
+
+                <div class="loading-track">
+                    <div id="loading-progress"></div>
+                </div>
+
+                <p id="loading-message">
+                    Gathering little lights
+                </p>
+
+            </div>
+        </section>
+
+        <!-- Scene controls -->
+        <nav id="controls">
+
+            <button
+                id="reset-view"
+                type="button"
+                aria-label="Reset view"
+                title="Reset"
+            >
+                ↺
+            </button>
+
+            <button
+                id="zoom-in"
+                type="button"
+                aria-label="Zoom in"
+                title="Zoom in"
+            >
+                +
+            </button>
+
+            <button
+                id="zoom-out"
+                type="button"
+                aria-label="Zoom out"
+                title="Zoom out"
+            >
+                −
+            </button>
+
+        </nav>
+
+        <!-- Performance -->
+        <div id="performance"></div>
+
+        <!-- Error message -->
+        <div id="error-message" hidden></div>
+
+        <!-- Footer -->
+        <footer id="footer">
+            <span>CODE • CODE • CODE</span>
+            <span>EVERYTHING IS CODE</span>
+        </footer>
+
+    </main>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,690 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Allura&family=Vazirmatn:wght@300;400;500;600&display=swap');
+
+/* ============================================================
+   LILIUM FOR YOU
+   FIREFLY CAT & LILIUM
+   STYLE ENGINE 1.0
+
+   Everything is code.
+============================================================ */
+
+
+/* ============================================================
+   01. COLORS
+============================================================ */
+
+:root {
+    --night: #100811;
+    --deep-night: #08050d;
+
+    --pink: #e9a1bd;
+    --soft-pink: #f7c8d9;
+    --light-pink: #ffe5ef;
+
+    --purple: #a77bbd;
+    --soft-purple: #c9a1d9;
+
+    --white: #fff1f7;
+    --muted: rgba(255, 220, 237, 0.58);
+}
+
+
+/* ============================================================
+   02. RESET
+============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--night);
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    color: var(--white);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+
+/* ============================================================
+   03. MAIN EXPERIENCE
+============================================================ */
+
+#experience {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            #321a31 0%,
+            #201224 38%,
+            #100811 75%,
+            #08050d 100%
+        );
+}
+
+
+/* ============================================================
+   04. THREE.JS CANVAS
+============================================================ */
+
+#scene {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    z-index: 1;
+
+    outline: none;
+    touch-action: none;
+}
+
+
+/* ============================================================
+   05. NIGHT ATMOSPHERE
+============================================================ */
+
+#atmosphere {
+    position: absolute;
+    inset: 0;
+
+    z-index: 2;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            transparent 25%,
+            rgba(10, 4, 14, 0.12) 65%,
+            rgba(5, 2, 9, 0.55) 100%
+        );
+}
+
+
+/* Small background stars */
+
+#atmosphere::before {
+    content: "";
+
+    position: absolute;
+    inset: -50%;
+
+    background-image:
+        radial-gradient(1px 1px at 8% 17%, rgba(255,255,255,.75) 50%, transparent 100%),
+        radial-gradient(1px 1px at 19% 73%, rgba(255,220,240,.65) 50%, transparent 100%),
+        radial-gradient(2px 2px at 32% 28%, rgba(255,255,255,.55) 50%, transparent 100%),
+        radial-gradient(1px 1px at 47% 65%, rgba(255,210,235,.7) 50%, transparent 100%),
+        radial-gradient(1px 1px at 58% 15%, rgba(255,255,255,.7) 50%, transparent 100%),
+        radial-gradient(2px 2px at 71% 44%, rgba(255,220,240,.5) 50%, transparent 100%),
+        radial-gradient(1px 1px at 82% 78%, rgba(255,255,255,.65) 50%, transparent 100%),
+        radial-gradient(1px 1px at 94% 31%, rgba(255,220,240,.7) 50%, transparent 100%);
+
+    background-size:
+        390px 320px,
+        470px 390px,
+        530px 430px,
+        410px 350px,
+        490px 420px,
+        560px 460px,
+        430px 370px,
+        510px 440px;
+
+    opacity: 0.48;
+
+    animation: starDrift 75s linear infinite;
+}
+
+
+/* Soft atmospheric glow */
+
+#atmosphere::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 55%,
+            rgba(202, 111, 168, 0.09),
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 20% 25%,
+            rgba(115, 77, 151, 0.07),
+            transparent 45%
+        );
+
+    animation: atmospherePulse 8s ease-in-out infinite alternate;
+}
+
+
+/* ============================================================
+   06. MAIN TITLE
+============================================================ */
+
+#header {
+    position: absolute;
+
+    top: 4.5%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 4;
+
+    width: 90%;
+
+    text-align: center;
+    pointer-events: none;
+}
+
+#header h1 {
+    font-family: 'Allura', cursive;
+
+    font-size: clamp(44px, 6vw, 78px);
+    font-weight: 400;
+
+    line-height: 1.05;
+
+    color: var(--soft-pink);
+
+    text-shadow:
+        0 0 10px rgba(238, 151, 190, 0.42),
+        0 0 24px rgba(210, 119, 177, 0.32),
+        0 0 48px rgba(173, 96, 165, 0.2);
+}
+
+#header p {
+    margin-top: 5px;
+
+    font-size: 11px;
+    font-weight: 300;
+
+    letter-spacing: 3px;
+
+    color: var(--muted);
+}
+
+
+/* ============================================================
+   07. LOADING SCREEN
+============================================================ */
+
+#loading-screen {
+    position: absolute;
+    inset: 0;
+
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #241326 0%,
+            #140b17 48%,
+            #100811 100%
+        );
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 1.3s ease,
+        visibility 1.3s ease;
+
+    pointer-events: none;
+}
+
+
+/* JavaScript adds this class when the scene is ready */
+
+#experience.is-ready #loading-screen {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+
+/* Loading content */
+
+.loading-content {
+    width: min(340px, 82%);
+
+    text-align: center;
+}
+
+
+/* Loading symbol */
+
+.loading-symbol {
+    font-size: 42px;
+
+    color: var(--soft-pink);
+
+    text-shadow:
+        0 0 12px rgba(249, 167, 204, 0.8),
+        0 0 35px rgba(218, 112, 181, 0.55);
+
+    animation: loadingPulse 2s ease-in-out infinite;
+}
+
+
+/* Loading title */
+
+.loading-content h2 {
+    margin-top: 20px;
+
+    font-size: 14px;
+    font-weight: 300;
+
+    letter-spacing: 1.2px;
+
+    color: #f4d6e5;
+}
+
+
+/* Progress track */
+
+.loading-track {
+    width: 100%;
+    height: 2px;
+
+    margin-top: 25px;
+
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.12);
+}
+
+
+/* Progress bar */
+
+#loading-progress {
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #9b5b91,
+        #f4a8c8,
+        #fff0f6
+    );
+
+    box-shadow:
+        0 0 8px #efa5c6,
+        0 0 18px rgba(239, 165, 198, 0.55);
+
+    transition: width 0.2s linear;
+}
+
+
+/* Loading message */
+
+#loading-message {
+    margin-top: 13px;
+
+    font-size: 10px;
+    font-weight: 300;
+
+    letter-spacing: 2px;
+
+    color: rgba(255, 220, 237, 0.55);
+}
+
+
+/* ============================================================
+   08. CONTROL BUTTONS
+============================================================ */
+
+#controls {
+    position: absolute;
+
+    right: 24px;
+    bottom: 28px;
+
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+#controls button {
+    width: 39px;
+    height: 39px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(240, 178, 211, 0.27);
+    border-radius: 50%;
+
+    background: rgba(40, 20, 42, 0.62);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    color: #f5c5dc;
+
+    font-family: sans-serif;
+    font-size: 21px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+#controls button:hover {
+    background: rgba(157, 83, 133, 0.35);
+
+    border-color: rgba(255, 194, 222, 0.72);
+
+    box-shadow:
+        0 0 15px rgba(232, 150, 195, 0.18);
+
+    transform: translateY(-2px);
+}
+
+#controls button:active {
+    transform: scale(0.94);
+}
+
+#controls button:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 4px;
+}
+
+
+/* ============================================================
+   09. PERFORMANCE COUNTER
+============================================================ */
+
+#performance {
+    position: absolute;
+
+    left: 16px;
+    bottom: 15px;
+
+    z-index: 5;
+
+    font-family: monospace;
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+    color: rgba(255, 220, 237, 0.35);
+
+    pointer-events: none;
+}
+
+
+/* ============================================================
+   10. FOOTER
+============================================================ */
+
+#footer {
+    position: absolute;
+
+    left: 50%;
+    bottom: 25px;
+
+    transform: translateX(-50%);
+
+    z-index: 4;
+
+    width: 80%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 4px;
+
+    text-align: center;
+
+    pointer-events: none;
+}
+
+#footer span:first-child {
+    font-family: monospace;
+
+    font-size: 10px;
+    font-weight: 500;
+
+    letter-spacing: 4px;
+
+    color: rgba(249, 190, 216, 0.7);
+}
+
+#footer span:last-child {
+    font-size: 8px;
+    font-weight: 300;
+
+    letter-spacing: 2.5px;
+
+    color: rgba(255, 220, 237, 0.38);
+}
+
+
+/* ============================================================
+   11. ERROR MESSAGE
+============================================================ */
+
+#error-message {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 20;
+
+    width: min(440px, 86%);
+
+    padding: 22px;
+
+    border: 1px solid rgba(240, 135, 174, 0.35);
+    border-radius: 14px;
+
+    background: rgba(37, 13, 30, 0.94);
+
+    color: #ffd9e5;
+
+    font-size: 13px;
+    line-height: 2;
+
+    text-align: center;
+
+    box-shadow:
+        0 0 35px rgba(210, 90, 150, 0.12);
+}
+
+#error-message[hidden] {
+    display: none;
+}
+
+
+/* ============================================================
+   12. ANIMATIONS
+============================================================ */
+
+@keyframes loadingPulse {
+    0% {
+        opacity: 0.65;
+        transform: scale(0.92);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+
+    100% {
+        opacity: 0.65;
+        transform: scale(0.92);
+    }
+}
+
+
+@keyframes starDrift {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(-90px, 55px, 0);
+    }
+}
+
+
+@keyframes atmospherePulse {
+    from {
+        opacity: 0.55;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* ============================================================
+   13. MOBILE
+============================================================ */
+
+@media (max-width: 700px) {
+
+    #header {
+        top: 4%;
+    }
+
+    #header h1 {
+        font-size: clamp(43px, 12vw, 62px);
+    }
+
+    #header p {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    #controls {
+        right: 15px;
+        bottom: 20px;
+        gap: 7px;
+    }
+
+    #controls button {
+        width: 35px;
+        height: 35px;
+        font-size: 19px;
+    }
+
+    #footer {
+        bottom: 25px;
+        width: 65%;
+    }
+
+    #footer span:first-child {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    #footer span:last-child {
+        font-size: 7px;
+        letter-spacing: 1.5px;
+    }
+
+    #performance {
+        left: 9px;
+        bottom: 10px;
+        font-size: 8px;
+    }
+
+    .loading-content h2 {
+        font-size: 12px;
+    }
+}
+
+
+/* ============================================================
+   14. SMALL MOBILE
+============================================================ */
+
+@media (max-width: 380px) {
+
+    #header h1 {
+        font-size: 42px;
+    }
+
+    #header p {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    #controls {
+        right: 10px;
+        bottom: 16px;
+    }
+
+    #controls button {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+
+/* ============================================================
+   15. REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* ============================================================
+   END OF STYLE ENGINE
+   CODE • CODE • CODE
+============================================================ */
