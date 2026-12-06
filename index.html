@@ -1,115 +1,121 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <meta
-        name="theme-color"
-        content="#100811"
-    >
-
-    <title>Lilium for you</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <script type="importmap">
-    {
-        "imports": {
-            "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
-            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
-        }
-    }
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08030a">
+  <title>یک معمای کوچک</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <div class="background-glow glow-pink"></div>
+  <div class="background-glow glow-red"></div>
+  <div class="ambient-grid"></div>
 
-    <!-- Main experience -->
-    <main id="experience">
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="brand-mark"><span class="brand-dot"></span> THE HIDDEN CODE</div>
+      <div class="stage-label" id="pageLabel">STAGE / 01</div>
+    </header>
 
-        <!-- Three.js canvas -->
-        <canvas id="scene"></canvas>
+    <!-- Stage 1: First question -->
+    <section class="screen question-screen is-active" id="screen1">
+      <div class="orbital-art" aria-hidden="true"><span>?</span><i></i><b></b></div>
+      <p class="kicker">قبل از شروع، یه سؤال...</p>
+      <h1>به معما علاقه داری؟</h1>
+      <p class="description">قراره یه مسیر کوچیک رو با هم بریم؛ فقط کافیه کنجکاو باشی.</p>
+      <div class="choice-row">
+        <button class="button button-primary" id="yesBtn" type="button">آره، خیلی! <span>←</span></button>
+        <button class="button button-quiet no-button" id="noBtn" type="button">نه</button>
+      </div>
+      <p class="hint" id="firstHint" aria-live="polite">انتخاب با خودته... البته فعلاً! :)</p>
+    </section>
 
-        <!-- Background atmosphere -->
-        <div id="atmosphere"></div>
+    <!-- Stage 2: A second confirmation before the riddle -->
+    <section class="screen question-screen" id="screen2" hidden>
+      <div class="orbital-art orbital-small" aria-hidden="true"><span>!</span><i></i><b></b></div>
+      <p class="kicker">خوبه، پس بریم جلو</p>
+      <h1>آماده‌ای ذهنت رو به چالش بکشی؟</h1>
+      <p class="description">یه معمای کوچیک در راهه. با دقت بخون و جوابش رو پیدا کن.</p>
+      <div class="choice-row">
+        <button class="button button-primary" id="yesBtnAgain" type="button">آره، آماده‌ام <span>←</span></button>
+        <button class="button button-quiet no-button" id="noBtnAgain" type="button">نه</button>
+      </div>
+      <p class="hint" id="secondHint" aria-live="polite">قول می‌دم سخت نباشه... شاید! 😏</p>
+    </section>
 
-        <!-- Main title -->
-        <header id="header">
-            <h1>Lilium for you</h1>
-            <p>A little surprise, made of light.</p>
-        </header>
+    <!-- Stage 3: Riddle -->
+    <section class="screen card-screen" id="screen3" hidden>
+      <div class="symbol-chip">RIDDLE <span>01</span></div>
+      <p class="kicker">یه کم فکر کن...</p>
+      <h1>معمای اول</h1>
+      <div class="riddle-card">
+        <div class="quote-mark">“</div>
+        <p>آن چیست که هرچه بیشتر از آن برداری، <strong>بزرگ‌تر</strong> می‌شود؟</p>
+        <div class="riddle-line"></div>
+        <span class="riddle-note">جوابت رو پایین بنویس</span>
+      </div>
+      <form id="riddleForm" class="answer-form">
+        <label for="riddleAnswer">جواب معما</label>
+        <div class="input-row">
+          <input id="riddleAnswer" type="text" autocomplete="off" placeholder="جوابت چیه؟" required>
+          <button class="button button-primary submit-button" type="submit">بررسی</button>
+        </div>
+      </form>
+      <p class="feedback" id="riddleFeedback" aria-live="polite"></p>
+      <div class="success-panel" id="riddleSuccess" hidden>
+        <div class="success-icon">✦</div>
+        <h2>خیلی باهوشی ها! 😌</h2>
+        <p>جواب رو درست پیدا کردی. داریم می‌ریم مرحله بعد...</p>
+      </div>
+    </section>
 
-        <!-- Loading screen -->
-        <section id="loading-screen">
-            <div class="loading-content">
+    <!-- Stage 4: Secret code -->
+    <section class="screen card-screen code-screen" id="screen4" hidden>
+      <div class="symbol-chip">SECRET ACCESS <span>02</span></div>
+      <div class="lock-art" aria-hidden="true"><div class="lock-shackle"></div><div class="lock-body"><span>✧</span></div></div>
+      <p class="kicker">آخرین چالش</p>
+      <h1>اگه تونستی اون کد پنهان داخل من رو پیدا کن</h1>
+      <p class="description">یه کد مخفی وجود داره. پیداش کن و اینجا واردش کن تا راز آخر برات آشکار بشه.</p>
+      <form id="codeForm" class="answer-form code-form">
+        <label for="secretCode">کد پنهان</label>
+        <div class="input-row">
+          <input id="secretCode" type="text" inputmode="decimal" autocomplete="off" placeholder="کد رو وارد کن..." required>
+          <button class="button button-primary submit-button" type="submit">باز کردن</button>
+        </div>
+        <p class="code-format-hint">راهنمای نوشتن کد: <span dir="ltr">00.0.00</span></p>
+      </form>
+      <p class="feedback" id="codeFeedback" aria-live="polite"></p>
+    </section>
 
-                <div class="loading-symbol">✦</div>
+    <!-- Stage 5: Binary portrait, starts only after the correct code -->
+    <section class="screen finale-screen" id="screen5" hidden>
+      <div class="finale-heading">
+        <p class="kicker">ACCESS GRANTED</p>
+        <h1>رازت رو پیدا کردی.</h1>
+        <p>بعضی چیزها فقط برای آدم‌های کنجکاو آشکار می‌شن.</p>
+      </div>
+      <div class="portrait-wrap is-forming" aria-label="تصویر در حال شکل‌گیری از صفر و یک">
+        <canvas id="portrait" width="720" height="720" aria-label="پرتره‌ای که از صفر و یک تشکیل شده است"></canvas>
+        <div class="scanline"></div>
+        <div class="corner-label">0 / 1</div>
+      </div>
+      <footer class="final-controls">
+        <div class="final-caption">
+          <span class="caption-title">A FACE BUILT FROM CODE.</span>
+          <span class="caption-subtitle">هر صفر و یک، یک تکه از تصویر.</span>
+        </div>
+        <button class="button button-outline" id="replay" type="button"><span class="replay-icon">↻</span> دوباره ببین</button>
+      </footer>
+      <div class="progress-track"><div id="progress"></div></div>
+    </section>
 
-                <h2>Something magical is coming...</h2>
+    <footer class="app-footer"><span>MADE OF QUESTIONS & CURIOSITY</span><span>✦</span></footer>
+  </main>
 
-                <div class="loading-track">
-                    <div id="loading-progress"></div>
-                </div>
-
-                <p id="loading-message">
-                    Gathering little lights
-                </p>
-
-            </div>
-        </section>
-
-        <!-- Scene controls -->
-        <nav id="controls">
-
-            <button
-                id="reset-view"
-                type="button"
-                aria-label="Reset view"
-                title="Reset"
-            >
-                ↺
-            </button>
-
-            <button
-                id="zoom-in"
-                type="button"
-                aria-label="Zoom in"
-                title="Zoom in"
-            >
-                +
-            </button>
-
-            <button
-                id="zoom-out"
-                type="button"
-                aria-label="Zoom out"
-                title="Zoom out"
-            >
-                −
-            </button>
-
-        </nav>
-
-        <!-- Performance -->
-        <div id="performance"></div>
-
-        <!-- Error message -->
-        <div id="error-message" hidden></div>
-
-        <!-- Footer -->
-        <footer id="footer">
-            <span>CODE • CODE • CODE</span>
-            <span>EVERYTHING IS CODE</span>
-        </footer>
-
-    </main>
-
-    <script type="module" src="script.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>
